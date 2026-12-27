@@ -1,6 +1,6 @@
 {
   "name": "baupartner-bodensee",
-  "version": "15.0.0",
+  "version": "16.0.0",
   "private": true,
   "scripts": {
     "build": "rm -rf out && cp -R site out"

@@ -27,7 +27,7 @@ img-src 'self' data: https://www.google-analytics.com https://www.googletagmanag
 connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; \
 font-src 'self'; \
 manifest-src 'self'; \
-frame-src 'none'; \
+frame-src https://cal.com; \
 object-src 'none'; \
 base-uri 'self'; \
 form-action 'self'; \
