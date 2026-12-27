@@ -1,0 +1,8 @@
+:HL["/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/85fa7ba39f85f3a1-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/0b22430c0b11ecef.css","style"]
+:HL["/_next/static/css/3de6fee6a92ebe7e.css","style"]
+:HL["/_next/static/css/89f180cd302f1f2e.css","style"]
+:HL["/_next/static/css/952a7409ea2a8a14.css","style"]
+:HL["/karten/tuebingen/tuebingen.svg","image",{"fetchPriority":"high"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"regionen","param":null,"prefetchHints":0,"slots":{"children":{"name":"region","param":{"type":"d","key":"tuebingen","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"ort","param":{"type":"d","key":"tuebingen","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"mAXdqqwMdzmT75FDT_0G4"}

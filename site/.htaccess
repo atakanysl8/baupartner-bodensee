@@ -1,0 +1,92 @@
+# ─── Security Headers ─────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+
+  # HSTS: erzwingt HTTPS für 1 Jahr inkl. Subdomains + Preload-Liste
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Referrer-Policy: Domain wird nur an HTTPS-Ziele übermittelt
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Verhindert MIME-Type-Sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Clickjacking-Schutz (Legacy-Ergänzung zu frame-ancestors)
+  Header always set X-Frame-Options "DENY"
+
+  # Permissions Policy: deaktiviert ungenutzte Browser-Features
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Content Security Policy
+  # Hinweis: unsafe-inline bei script-src und style-src ist nötig wegen
+  # den eingebetteten Next.js-Daten, JSON-LD und einzelnen style-Attributen.
+  Header always set Content-Security-Policy "\
+default-src 'none'; \
+script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; \
+style-src 'self' 'unsafe-inline'; \
+img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; \
+connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; \
+font-src 'self'; \
+manifest-src 'self'; \
+frame-src 'none'; \
+object-src 'none'; \
+base-uri 'self'; \
+form-action 'self'; \
+frame-ancestors 'none'; \
+upgrade-insecure-requests;"
+
+</IfModule>
+
+# ─── Eine Adresse: ohne www leitet auf www um, eigene 404-Seite ───────────────
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^bodensee-baupartner\.de$ [NC]
+  RewriteRule ^ https://www.bodensee-baupartner.de%{REQUEST_URI} [R=301,L]
+  # http auf https. Beide Bedingungen, damit hinter einem Proxy keine Schleife entsteht.
+  RewriteCond %{HTTP_HOST} ^www\.bodensee-baupartner\.de$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.bodensee-baupartner.de%{REQUEST_URI} [R=301,L]
+  # /seite/index.html und /seite/ sind dieselbe Seite
+  RewriteCond %{THE_REQUEST} \s/(?:[^?\s]*/)?index\.html[?\s]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+</IfModule>
+
+# ─── Statische Dateien: Caching ───────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType application/javascript   "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/avif               "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType application/json         "access plus 1 day"
+  ExpiresByType application/xml          "access plus 1 hour"
+  # Excel-Vorlagen
+  ExpiresByType application/vnd.openxmlformats-officedocument.spreadsheetml.sheet "access plus 1 day"
+</IfModule>
+
+# ─── Komprimierung ────────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json text/xml application/xml image/svg+xml
+</IfModule>
+
+# ─── Entfernte Ortsseiten (2026-10-31, angepasst 2026-12-24) ─────────────────
+# Neun Orte haben wieder eigene Gewerkeseiten. Gewerke ohne eigene Seite leiten dort
+# auf die Ortsseite um, alle weiter entfernten Orte auf die jeweilige Leistungsseite.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|elektro-photovoltaik|garten-aussenanlagen|hochbau|maler-fliesen-boeden)/)[a-z-]+/ravensburg/?$ /regionen/ravensburg/ravensburg/
+  RedirectMatch 301 ^/leistungen/(?!(?:elektro-photovoltaik|hochbau)/)[a-z-]+/singen/?$ /regionen/konstanz/singen/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|elektro-photovoltaik|hochbau)/)[a-z-]+/tuttlingen/?$ /regionen/tuttlingen/tuttlingen/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|elektro-photovoltaik|hochbau)/)[a-z-]+/balingen/?$ /regionen/zollernalbkreis/balingen/
+  RedirectMatch 301 ^/leistungen/(?!(?:hochbau)/)[a-z-]+/donaueschingen/?$ /regionen/schwarzwald-baar-kreis/donaueschingen/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|hochbau)/)[a-z-]+/villingen-schwenningen/?$ /regionen/schwarzwald-baar-kreis/villingen-schwenningen/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|dach-fassade|elektro-photovoltaik|hochbau|maler-fliesen-boeden)/)[a-z-]+/reutlingen/?$ /regionen/reutlingen/reutlingen/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer)/)[a-z-]+/rottenburg/?$ /regionen/tuebingen/rottenburg/
+  RedirectMatch 301 ^/leistungen/(?!(?:bad-sanitaer|elektro-photovoltaik|hochbau|maler-fliesen-boeden)/)[a-z-]+/tuebingen/?$ /regionen/tuebingen/tuebingen/
+  RedirectMatch 301 ^/leistungen/([a-z-]+)/(aalen|backnang|baden-baden|bad-rappenau|bietigheim-bissingen|boeblingen|bruchsal|crailsheim|esslingen|ettlingen|fellbach|filderstadt|freiburg|goeppingen|heidelberg|heidenheim|heilbronn|herrenberg|hockenheim|karlsruhe|kornwestheim|lahr|leonberg|loerrach|ludwigsburg|mannheim|mosbach|nuertingen|oehringen|offenburg|pforzheim|rastatt|schorndorf|schwaebisch-gmuend|schwaebisch-hall|schwetzingen|sindelfingen|sinsheim|stuttgart|ulm|waiblingen|weinheim|weinstadt|wiesloch)/?$ /leistungen/$1/
+</IfModule>
