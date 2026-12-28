@@ -1,8 +1,6 @@
-:HL["/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/85fa7ba39f85f3a1-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/css/0b22430c0b11ecef.css","style"]
+:HL["/_next/static/css/d4d615cf0566e895.css","style"]
 :HL["/_next/static/css/3de6fee6a92ebe7e.css","style"]
 :HL["/_next/static/css/f78c17b307de34a2.css","style"]
 :HL["/_next/static/css/952a7409ea2a8a14.css","style"]
 :HL["/karten/konstanz/oehningen.svg","image",{"fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"regionen","param":null,"prefetchHints":0,"slots":{"children":{"name":"region","param":{"type":"d","key":"konstanz","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"ort","param":{"type":"d","key":"oehningen","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"BVc-DJplLXDkE-LDxBYVX"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"regionen","param":null,"prefetchHints":0,"slots":{"children":{"name":"region","param":{"type":"d","key":"konstanz","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"ort","param":{"type":"d","key":"oehningen","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"4OGJAzx1wz6QKSL4w_GAM"}
